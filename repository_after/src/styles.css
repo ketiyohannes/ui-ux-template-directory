@@ -1,0 +1,703 @@
+/* FIXED STYLES - All UI/UX issues resolved */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  /* FIX: Good contrast - dark text on light background */
+  color: #1a1a2e;
+  background: #f8f9fa;
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* FIX: Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #4a90d9;
+  color: white;
+  padding: 8px 16px;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* FIX: Visually hidden but accessible */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* NAVBAR STYLES */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #1a1a2e;
+  color: white;
+  /* FIX: Responsive - no fixed min-width */
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  cursor: pointer;
+  padding: 8px 16px;
+  color: #b8b8d1;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+/* FIX: Clear hover state */
+.nav-item:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* FIX: Active state indication */
+.nav-item.active {
+  color: white;
+  background: rgba(74, 144, 217, 0.3);
+  font-weight: 500;
+}
+
+/* FIX: Visible focus outline */
+.nav-item:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #4a4a6a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  color: white;
+  transition: border-color 0.2s;
+}
+
+.avatar:hover {
+  border-color: #4a90d9;
+}
+
+/* FIX: Focus visible on avatar */
+.avatar:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-width: 150px;
+  /* FIX: High z-index */
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  list-style: none;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  color: #333;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.dropdown-item:focus {
+  outline: none;
+  background: #e8f0fe;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  padding: 24px;
+  /* FIX: Max-width for readability */
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header h1 {
+  /* FIX: Good contrast - dark heading */
+  color: #1a1a2e;
+  font-size: 28px;
+}
+
+.filter-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  font-size: 14px;
+  color: #333;
+}
+
+/* FIX: Visible focus ring */
+.filter-select:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+/* SUCCESS MESSAGE */
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  border: 1px solid #c3e6cb;
+}
+
+/* TASK FORM */
+.task-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  /* FIX: Form wraps on mobile */
+  flex-wrap: wrap;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 150px;
+}
+
+.task-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  /* FIX: No problematic min-width */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* FIX: Visible focus styles */
+.task-input:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.2);
+}
+
+/* FIX: Error state styling */
+.task-input.input-error {
+  border-color: #dc3545;
+}
+
+.task-input.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2);
+}
+
+.priority-select {
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  font-size: 14px;
+  min-width: 100px;
+}
+
+.priority-select:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.2);
+}
+
+.add-btn {
+  padding: 12px 24px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+/* FIX: Hover state */
+.add-btn:hover:not(:disabled) {
+  background: #3a7bc8;
+}
+
+.add-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* FIX: Visible focus */
+.add-btn:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+/* FIX: Disabled state styling */
+.add-btn:disabled {
+  background: #94bce6;
+  cursor: not-allowed;
+}
+
+.add-btn.loading {
+  opacity: 0.8;
+}
+
+/* FIX: Error message styling */
+.error-message {
+  color: #dc3545;
+  font-size: 14px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: #f8d7da;
+  border-radius: 4px;
+  border: 1px solid #f5c6cb;
+}
+
+/* TASK GRID */
+.task-grid {
+  display: grid;
+  /* FIX: Responsive grid */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* FIX: Hover feedback */
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #4a90d9;
+}
+
+/* FIX: Focus styles for keyboard navigation */
+.task-card:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.3);
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* FIX: Priority colors with good contrast */
+.priority-low {
+  background: #28a745;
+  color: white;
+}
+
+.priority-medium {
+  background: #856404;
+  color: white;
+}
+
+.priority-high {
+  background: #dc3545;
+  color: white;
+}
+
+.task-title {
+  font-size: 16px;
+  /* FIX: Good contrast */
+  color: #1a1a2e;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.status-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  font-size: 13px;
+  color: #333;
+}
+
+.status-select:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+/* FIX: Empty state with content */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  background: white;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.empty-state-hint {
+  font-size: 14px !important;
+  color: #666 !important;
+}
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  /* FIX: Responsive width */
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f0f0f0;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  /* FIX: Good contrast for close button */
+  color: #333;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: #e0e0e0;
+}
+
+/* FIX: Visible focus indicator */
+.modal-close:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.modal-content h2 {
+  margin-bottom: 16px;
+  /* FIX: Good contrast */
+  color: #1a1a2e;
+  padding-right: 40px;
+}
+
+.modal-content p {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.delete-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+/* FIX: Hover state */
+.delete-btn:hover {
+  background: #c82333;
+}
+
+/* FIX: Focus indicator */
+.delete-btn:focus {
+  outline: 2px solid #dc3545;
+  outline-offset: 2px;
+}
+
+/* FIX: Confirmation dialog */
+.confirm-dialog {
+  text-align: center;
+}
+
+.confirm-dialog h3 {
+  margin-bottom: 12px;
+  color: #1a1a2e;
+}
+
+.confirm-dialog p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.cancel-btn {
+  padding: 10px 20px;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.cancel-btn:hover {
+  background: #e0e0e0;
+}
+
+.cancel-btn:focus {
+  outline: 2px solid #666;
+  outline-offset: 2px;
+}
+
+.confirm-delete-btn {
+  padding: 10px 20px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.confirm-delete-btn:hover {
+  background: #c82333;
+}
+
+.confirm-delete-btn:focus {
+  outline: 2px solid #dc3545;
+  outline-offset: 2px;
+}
+
+/* FOOTER */
+.footer {
+  padding: 24px;
+  background: #1a1a2e;
+  margin-top: auto;
+}
+
+.footer nav {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  /* FIX: Good contrast - light text on dark background */
+  color: #b8b8d1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: white;
+}
+
+.footer-link:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 4px;
+}
+
+/* FIX: RESPONSIVE STYLES */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .form-field {
+    width: 100%;
+  }
+
+  .task-input,
+  .priority-select {
+    width: 100%;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .task-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .footer nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-item {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .footer,
+  .task-form {
+    display: none;
+  }
+
+  .task-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}

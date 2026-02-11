@@ -1,0 +1,42 @@
+{
+  "instance_id": "ui-ux-task-dashboard-001",
+  "problem_statement": "Task Dashboard application's UI/UX issues must be fixed including: (1) Poor color contrast failing WCAG accessibility standards, (2) Missing form labels and ARIA attributes, (3) Non-responsive layout that overflows on mobile devices, (4) Modal not closing on backdrop click or Escape key, (5) Missing form validation and user feedback, (6) No keyboard navigation support for interactive elements, (7) Missing focus indicators on form inputs and buttons, (8) Dropdown menus not closing when clicking outside, (9) No confirmation dialog for destructive actions, (10) Empty states without helpful messages.",
+  "base_commit": "repository_before/",
+  "test_patch": "tests/",
+  "github_url": "",
+  "environment_setup": "Dockerfile",
+  "FAIL_TO_PASS": [
+    "tests/accessibility.spec.js::Accessibility Tests::form inputs should have associated labels",
+    "tests/accessibility.spec.js::Accessibility Tests::images should have alt text",
+    "tests/accessibility.spec.js::Accessibility Tests::interactive elements should be keyboard accessible",
+    "tests/accessibility.spec.js::Accessibility Tests::modal should have proper ARIA attributes",
+    "tests/accessibility.spec.js::Accessibility Tests::close button should have accessible name",
+    "tests/responsiveness.spec.js::Layout & Responsiveness Tests::should not have horizontal scroll on mobile viewport",
+    "tests/responsiveness.spec.js::Layout & Responsiveness Tests::navbar should be visible on mobile",
+    "tests/responsiveness.spec.js::Layout & Responsiveness Tests::task grid should adapt to mobile",
+    "tests/responsiveness.spec.js::Layout & Responsiveness Tests::modal should fit mobile viewport",
+    "tests/responsiveness.spec.js::Layout & Responsiveness Tests::content should not stretch too wide on large screens",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::modal should close when clicking backdrop",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::modal should close when pressing Escape",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::user dropdown should close when clicking outside",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::task card should have visual hover feedback",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::delete button should show confirmation before deleting",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::nav items should show active state",
+    "tests/form-ux.spec.js::Form & Input UX Tests::should show validation error for empty task",
+    "tests/form-ux.spec.js::Form & Input UX Tests::should prevent submission of empty task",
+    "tests/form-ux.spec.js::Form & Input UX Tests::input should have visible focus state",
+    "tests/form-ux.spec.js::Form & Input UX Tests::should show success feedback after adding task",
+    "tests/form-ux.spec.js::Form & Input UX Tests::filter select should have accessible label",
+    "tests/visual-smoke.spec.js::Visual Contrast Tests::heading should have sufficient color contrast",
+    "tests/visual-smoke.spec.js::Visual Contrast Tests::body text should have sufficient contrast",
+    "tests/visual-smoke.spec.js::Visual Contrast Tests::footer links should have sufficient contrast",
+    "tests/visual-smoke.spec.js::Visual Contrast Tests::priority badges should have readable text"
+  ],
+  "PASS_TO_PASS": [
+    "tests/visual-smoke.spec.js::Runtime UI Smoke Tests::page should load without errors",
+    "tests/visual-smoke.spec.js::Runtime UI Smoke Tests::main UI elements should be visible",
+    "tests/visual-smoke.spec.js::Runtime UI Smoke Tests::task cards should render with content",
+    "tests/form-ux.spec.js::Form & Input UX Tests::form should clear after successful submission",
+    "tests/interactions.spec.js::Interaction & Event Behavior Tests::status dropdown should close after selection"
+  ]
+}

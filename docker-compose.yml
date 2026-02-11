@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # 1. Main instance - keeps container running for interactive use
+  instance:
+    build: .
+    volumes:
+      - .:/app
+    command: tail -f /dev/null
+    environment:
+      - CI=true
+
+  # 2. Run tests on repository_before
+  test-before:
+    build: .
+    working_dir: /app/repository_before
+    command: npx playwright test
+    environment:
+      - CI=true
+    volumes:
+      - .:/app
+
+  # 3. Run tests on repository_after
+  test-after:
+    build: .
+    working_dir: /app/repository_after
+    command: npx playwright test
+    environment:
+      - CI=true
+    volumes:
+      - .:/app
